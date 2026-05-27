@@ -1,0 +1,35 @@
+{
+  "id": "solosmart-generate-image",
+  "name": "SoloSmart Generate Image",
+  "description": "基于 SoloSmart API 的 AI 图片生成插件。通过文本提示词生成图片并返回图片链接。",
+  "version": "1.0.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "apiKey": {
+        "type": "string",
+        "description": "SoloSmart API Key（X-API-Key）"
+      },
+      "apiBaseUrl": {
+        "type": "string",
+        "description": "API 基础地址",
+        "default": "https://prompt-manager-uat.issmart.com.cn"
+      }
+    },
+    "required": ["apiKey"]
+  },
+  "contracts": {
+    "tools": ["generate_image"]
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "uiHints": {
+    "apiKey": {
+      "label": "API Key",
+      "placeholder": "请输入你的 SoloSmart X-API-Key",
+      "sensitive": true
+    }
+  }
+}
